@@ -1,0 +1,199 @@
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Paleta da Tec Solutions */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f8fc; --bg-alt: #eef3fb; --surface: #ffffff;
+  --text: #0f172a; --text-muted: #51607a; --border: #dde5f2;
+  --primary: #2563eb; --primary-hover: #1d4ed8;
+  --primary-soft: rgba(37, 99, 235, 0.1); --accent: #06b6d4;
+  --on-primary: #ffffff; --input-border: #8492aa; --danger: #b91c1c;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0f1c; --bg-alt: #0e1526; --surface: #121b30;
+  --text: #e6ecf7; --text-muted: #94a3b8; --border: #1f2a44;
+  --primary: #60a5fa; --primary-hover: #93c5fd;
+  --primary-soft: rgba(96, 165, 250, 0.12); --accent: #22d3ee;
+  --on-primary: #0a0f1c; --input-border: #64748b; --danger: #fca5a5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.5;
+}
+h1, h2, h3, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* ---------- Topo ---------- */
+.topo { background: var(--surface); border-bottom: 1px solid var(--border); }
+.topo-conteudo {
+  max-width: 1400px; margin: 0 auto; padding: 14px 24px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+}
+.marca h1 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
+.marca p { font-size: 0.875rem; color: var(--text-muted); }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.botao {
+  min-height: 44px; padding: 8px 16px; border-radius: 8px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--input-border); font-weight: 500;
+}
+.botao:hover { background: var(--primary-soft); border-color: var(--primary); }
+.botao.principal { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+.botao.principal:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+/* ---------- Estrutura ---------- */
+.painel {
+  max-width: 1400px; margin: 0 auto; padding: 24px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: start;
+}
+.previa { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; container-type: inline-size; }
+.abas { display: none; }
+.dica { margin: 12px 4px; font-size: 0.875rem; color: var(--text-muted); }
+.rodape { padding: 8px 24px 32px; text-align: center; font-size: 0.875rem; color: var(--text-muted); }
+
+/* ---------- Formulário ---------- */
+.status { min-height: 1.5em; margin-bottom: 8px; font-size: 0.875rem; color: var(--text-muted); }
+.status.com-erro { color: var(--danger); }
+fieldset { min-width: 0; margin: 0 0 32px; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 12px; font-size: 1.125rem; font-weight: 600; }
+.grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grade.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.campo { min-width: 0; }
+.largo { grid-column: 1 / -1; }
+.campo label { display: block; margin-bottom: 4px; font-size: 0.875rem; font-weight: 500; }
+.obrigatorio { font-weight: 400; color: var(--text-muted); }
+input:not([type="checkbox"]), select, textarea {
+  width: 100%; min-height: 44px; padding: 8px 12px;
+  background: var(--surface); border: 1px solid var(--input-border); border-radius: 8px;
+}
+textarea { resize: vertical; display: block; }
+[aria-invalid] { border-color: var(--danger) !important; }
+.erro { margin-top: 4px; font-size: 0.8125rem; color: var(--danger); }
+.logo-linha { display: flex; gap: 8px; }
+.logo-linha select { flex: 1; min-width: 0; }
+.logo-linha .botao { flex: none; }
+
+.item {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  padding: 0 0 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.item-descricao, .item-rodape { grid-column: 1 / -1; }
+.item-rodape { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.item-rodape strong, .total-form { font-variant-numeric: tabular-nums; }
+.desconto { display: flex; gap: 6px; }
+.desconto input { flex: 1; min-width: 0; }
+.desconto select { flex: none; width: 66px; padding: 8px 6px; }
+.total-form {
+  display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; padding: 14px 16px;
+  background: var(--primary-soft); border-radius: 8px; font-weight: 600;
+}
+.total-form output { font-size: 1.375rem; font-weight: 700; }
+
+/* ---------- Diálogo ---------- */
+dialog {
+  width: min(440px, calc(100vw - 32px)); padding: 24px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px;
+}
+dialog::backdrop { background: rgba(10, 15, 28, 0.6); }
+dialog h2 { font-size: 1.125rem; margin-bottom: 8px; }
+.manter { display: flex; gap: 10px; align-items: center; margin-top: 16px; }
+.manter input { width: 20px; height: 20px; flex: none; }
+.dialogo-acoes { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+
+/* ---------- Documento: sempre claro, como no papel ---------- */
+.documento {
+  color-scheme: light;
+  padding: 40px; background: #fff; color: #0f172a;
+  border: 1px solid var(--border); border-radius: 4px;
+  font-size: 0.875rem; overflow-wrap: anywhere;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.doc-cabecalho { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 20px; border-bottom: 2px solid #2563eb; }
+.doc-logo { flex: none; max-width: 120px; max-height: 72px; object-fit: contain; }
+.doc-iniciais {
+  flex: none; width: 56px; height: 56px; display: grid; place-items: center;
+  background: #2563eb; color: #fff; border-radius: 8px; font-size: 1.25rem; font-weight: 700;
+}
+.doc-prestador { flex: 1; min-width: 0; color: #51607a; }
+.doc-nome { font-size: 1rem; font-weight: 600; color: #0f172a; }
+.doc-dados { flex: none; max-width: 45%; text-align: right; color: #51607a; }
+.doc-dados h2 { font-size: 1.375rem; line-height: 1.2; color: #0f172a; }
+.doc-numero { font-weight: 600; color: #0f172a; }
+.documento h3 { margin-bottom: 2px; font-size: 0.8125rem; font-weight: 600; color: #1d4ed8; }
+.doc-cliente { margin: 20px 0; color: #51607a; }
+.pendente { color: #64748b !important; font-style: italic; font-weight: 400; }
+.doc-vazio { padding: 24px 0; border-block: 1px solid #dde5f2; text-align: center; }
+
+.doc-tabela { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.doc-tabela th { padding: 8px; background: #eef3fb; font-size: 0.8125rem; font-weight: 600; text-align: right; white-space: nowrap; }
+.doc-tabela td { padding: 10px 8px; border-bottom: 1px solid #dde5f2; text-align: right; vertical-align: top; white-space: nowrap; }
+.doc-tabela :is(th, td):first-child { text-align: left; white-space: normal; width: 100%; }
+
+.doc-totais { width: 260px; max-width: 100%; margin: 16px 0 24px auto; font-variant-numeric: tabular-nums; }
+.doc-totais p { display: flex; justify-content: space-between; gap: 16px; padding: 3px 8px; }
+.doc-totais .doc-total { margin-top: 6px; padding: 10px 8px; border-top: 2px solid #2563eb; font-size: 1.125rem; font-weight: 700; }
+.doc-condicao { margin-top: 14px; }
+.doc-condicao p { white-space: pre-line; }
+
+/* ---------- Telas menores: uma aba por vez ---------- */
+@media screen and (max-width: 1000px) {
+  .abas {
+    position: sticky; top: 0; z-index: 1; display: flex; gap: 8px; padding: 8px 16px;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+  }
+  .abas button { flex: 1; min-height: 44px; border: 1px solid transparent; border-radius: 8px; background: none; font-weight: 600; cursor: pointer; }
+  .abas [aria-pressed="true"] { background: var(--primary-soft); border-color: var(--primary); }
+  .painel { display: block; max-width: 800px; padding: 16px; }
+  .previa { position: static; max-height: none; }
+  [data-aba="editar"] .previa, [data-aba="visualizar"] .formulario { display: none; }
+}
+@media screen and (max-width: 560px) {
+  .topo-conteudo { padding: 12px 16px; }
+  .acoes { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .grade { grid-template-columns: minmax(0, 1fr); }
+  .grade.tres, .item { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .item .campo:nth-child(4), .grade.tres .campo:first-child { grid-column: 1 / -1; }
+}
+
+/* Prévia estreita: cada linha da tabela vira um bloco */
+@container (max-width: 580px) {
+  .documento { padding: 20px; }
+  .doc-cabecalho { flex-wrap: wrap; }
+  .doc-dados { flex: 1 0 100%; max-width: none; text-align: left; }
+  .doc-tabela, .doc-tabela tbody, .doc-tabela tr { display: block; }
+  .doc-tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .doc-tabela tr { padding: 10px 0; border-bottom: 1px solid #dde5f2; }
+  .doc-tabela tbody td { display: flex; justify-content: space-between; gap: 16px; padding: 2px 0; border: 0; }
+  .doc-tabela tbody td::before { content: attr(data-rotulo); color: #51607a; }
+  .doc-tabela tbody td:first-child { display: block; font-weight: 600; }
+  .doc-tabela tbody td:first-child::before { content: none; }
+}
+
+/* ---------- Impressão / PDF ---------- */
+@page { size: A4; margin: 14mm; }
+@media print {
+  /* Sem isto, o tema escuro pinta as margens da página de preto. */
+  :root[data-theme] { color-scheme: light; }
+  html, body { background: #fff; }
+  .topo, .abas, .formulario, .rodape, .dica, dialog { display: none !important; }
+  .painel { display: block; max-width: none; margin: 0; padding: 0; }
+  .previa { display: block; position: static; max-height: none; overflow: visible; container-type: normal; }
+  .documento { padding: 0; border: 0; border-radius: 0; font-size: 10pt; }
+  .doc-tabela thead { display: table-header-group; }
+  .doc-tabela tr, .doc-totais, .doc-cabecalho, .doc-cliente { break-inside: avoid; }
+  .documento h3 { break-after: avoid; }
+  .doc-condicao p { orphans: 3; widows: 3; }
+}

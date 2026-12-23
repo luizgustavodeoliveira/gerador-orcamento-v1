@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerador de Orçamento | Tec Solutions</title>
+  <meta name="description" content="Monte um orçamento profissional e salve em PDF, direto no navegador. Projeto de demonstração da Tec Solutions.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Aplica o tema antes de desenhar a página, para ela não piscar.
+    (function () {
+      var tema = null;
+      try { tema = localStorage.getItem("gerador-orcamento:tema"); } catch (e) {}
+      if (tema !== "light" && tema !== "dark") tema = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = tema;
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-aba="editar">
+  <header class="topo">
+    <div class="topo-conteudo">
+      <div class="marca">
+        <h1>Gerador de Orçamento</h1>
+        <p>Demonstração · Tec Solutions</p>
+      </div>
+      <div class="acoes">
+        <button type="button" class="botao" id="btn-exemplo">Ver exemplo</button>
+        <button type="button" class="botao" id="btn-limpar">Limpar</button>
+        <button type="button" class="botao" id="btn-tema">Tema escuro</button>
+        <button type="button" class="botao principal" id="btn-pdf">Salvar em PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="abas" role="group" aria-label="Modo de exibição">
+    <button type="button" data-ir="editar" aria-pressed="true">Editar</button>
+    <button type="button" data-ir="visualizar" aria-pressed="false">Visualizar</button>
+  </div>
+
+  <main class="painel">
+    <form id="formulario" class="formulario" novalidate autocomplete="off" aria-label="Dados do orçamento">
+      <p id="status" class="status" role="status"></p>
+
+      <fieldset>
+        <legend>Prestador</legend>
+        <div class="grade">
+          <div class="campo largo"><label for="prestadorNome">Nome ou empresa <span class="obrigatorio">(obrigatório)</span></label><input id="prestadorNome" maxlength="100"></div>
+          <div class="campo"><label for="prestadorDocumento">CPF ou CNPJ</label><input id="prestadorDocumento" maxlength="20"></div>
+          <div class="campo"><label for="prestadorTelefone">Telefone</label><input id="prestadorTelefone" type="tel" maxlength="30"></div>
+          <div class="campo largo"><label for="prestadorEmail">E-mail</label><input id="prestadorEmail" type="email" maxlength="100"></div>
+          <div class="campo largo"><label for="prestadorEndereco">Endereço</label><input id="prestadorEndereco" maxlength="160"></div>
+          <div class="campo largo">
+            <label for="logoModo">Logo no orçamento</label>
+            <div class="logo-linha">
+              <select id="logoModo">
+                <option value="sem">Sem logo</option>
+                <option value="padrao">Logo padrão (iniciais do nome)</option>
+                <option value="propria">Minha logo</option>
+              </select>
+              <button type="button" class="botao" id="btn-logo" hidden>Escolher imagem</button>
+              <input type="file" id="logoArquivo" accept="image/png,image/jpeg,image/webp" hidden>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Cliente</legend>
+        <div class="grade">
+          <div class="campo largo"><label for="clienteNome">Nome ou empresa <span class="obrigatorio">(obrigatório)</span></label><input id="clienteNome" maxlength="100"></div>
+          <div class="campo"><label for="clienteDocumento">CPF ou CNPJ</label><input id="clienteDocumento" maxlength="20"></div>
+          <div class="campo"><label for="clienteTelefone">Telefone</label><input id="clienteTelefone" type="tel" maxlength="30"></div>
+          <div class="campo largo"><label for="clienteEmail">E-mail</label><input id="clienteEmail" type="email" maxlength="100"></div>
+          <div class="campo largo"><label for="clienteEndereco">Endereço do serviço</label><input id="clienteEndereco" maxlength="160"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Itens</legend>
+        <div id="itens"></div>
+        <button type="button" class="botao" id="btn-adicionar">Adicionar item</button>
+        <p class="total-form"><span>Total</span> <output id="total-form">R$ 0,00</output></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Condições</legend>
+        <div class="grade tres">
+          <div class="campo"><label for="numero">Número</label><input id="numero" maxlength="30"></div>
+          <div class="campo"><label for="data">Data de emissão</label><input id="data" type="date"></div>
+          <div class="campo"><label for="validade">Validade (dias)</label><input id="validade" inputmode="numeric" maxlength="3"></div>
+          <div class="campo largo"><label for="prazo">Prazo de execução</label><input id="prazo" maxlength="160"></div>
+          <div class="campo largo"><label for="pagamento">Condições de pagamento</label><textarea id="pagamento" rows="3" maxlength="600"></textarea></div>
+          <div class="campo largo"><label for="observacoes">Observações</label><textarea id="observacoes" rows="3" maxlength="2000"></textarea></div>
+        </div>
+      </fieldset>
+    </form>
+
+    <section class="previa" aria-label="Visualização do orçamento">
+      <article id="documento" class="documento"></article>
+      <p class="dica">Ao salvar, escolha “Salvar como PDF” na janela de impressão. Se aparecerem data e endereço do site nas bordas, desmarque “Cabeçalhos e rodapés”.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">Projeto de demonstração da Tec Solutions. Os dados digitados ficam somente neste aparelho.</footer>
+
+  <template id="modelo-item">
+    <div class="item" role="group">
+      <div class="campo item-descricao"><label>Descrição</label><input data-campo="descricao" maxlength="200"></div>
+      <div class="campo"><label>Quantidade</label><input data-campo="quantidade" inputmode="decimal" maxlength="14"></div>
+      <div class="campo"><label>Valor unitário (R$)</label><input data-campo="valor" inputmode="decimal" maxlength="16"></div>
+      <div class="campo">
+        <label>Desconto</label>
+        <div class="desconto">
+          <input data-campo="desconto" inputmode="decimal" maxlength="16">
+          <select data-campo="tipoDesconto" aria-label="Tipo de desconto"><option>R$</option><option>%</option></select>
+        </div>
+      </div>
+      <div class="item-rodape">
+        <span>Total do item: <strong data-total></strong></span>
+        <button type="button" class="botao remover">Remover</button>
+      </div>
+    </div>
+  </template>
+
+  <dialog id="dialogo" aria-labelledby="dialogo-titulo">
+    <form method="dialog">
+      <h2 id="dialogo-titulo"></h2>
+      <p id="dialogo-texto"></p>
+      <label class="manter" id="dialogo-manter-linha"><input type="checkbox" id="dialogo-manter"> Manter meus dados de prestador e a logo</label>
+      <div class="dialogo-acoes">
+        <button class="botao" value="nao">Cancelar</button>
+        <button class="botao principal" value="sim" id="dialogo-sim"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>Este gerador precisa de JavaScript para funcionar.</noscript>
+  <script src="js/calc.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
