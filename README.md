@@ -1,6 +1,6 @@
 # Gerador de Orçamento
 
-Gerador de orçamentos para prestadores de serviço, como eletricistas, pintores e técnicos de ar-condicionado. Projeto de demonstração da **Tec Solutions**.
+Gerador de orçamentos para prestadores de serviço, como eletricistas, pintores e técnicos de ar-condicionado. Projeto de demonstração de **Luiz Gustavo**.
 
 ## O que faz
 
